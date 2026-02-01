@@ -15,6 +15,6 @@ def main(m, zg, c):
   z[mask] = z[mask] ** 2 + c
   output[mask] = i
  return output
-result = main(iters, Z, float(w)  + (float(d) * 1j))
+result = main(iters, Z, complex(float(w), float(d)))
 plt.imshow(result, cmap="twilight_shifted")
 plt.show()
