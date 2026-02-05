@@ -1,9 +1,18 @@
+import pyopencl as cl
+import pyopencl.array as clarr
 import numpy as np
 import matplotlib.pyplot as plt
+platform = cl.get_platforms()[0]
+gpu_devices = platform.get_devices(device_type=cl.device_type.GPU)
+ctx = cl.Context(devices=gpu_devices)
+queue = cl.CommandQueue(ctx)
 x = np.linspace(-1.5, 1.5, 800)
 y = np.linspace(1.5, -1.5, 800)
-X,Y  = np.meshgrid(x,y)
-Z = X + 1j * Y
+x = clarr.to_device(queue, x)
+y = clarr.to_device(queue, y)
+X,Y  = np.meshgrid(x.get(),y.get())
+X,Y =  clarr.to_device(queue, X), clarr.to_device(queue, Y)
+Z = (X.get() + 1j * Y.get())
 w = input("Enter real number: ")
 d = input("Enter imag number: ")
 iters = int(input("Enter iterations: "))
