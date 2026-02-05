@@ -18,6 +18,7 @@ d = input("Enter imag number: ")
 iters = int(input("Enter iterations: "))
 def main(m, zg, c):
  z = zg.copy()
+ z = clarr.to_device(queue, z)
  output = np.zeros(zg.shape)
  for i in range(m):
   mask = np.abs(z) <= 2
