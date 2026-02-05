@@ -18,7 +18,6 @@ iters = int(input("Enter iterations: "))
 def main(m, zg, c):
  z = zg.copy()
  output = np.zeros(zg.shape)
- output = clarr.to_device(queue, output)
  for i in range(m):
   mask = np.abs(z) <= 2
   z[mask] = z[mask] ** 2 + c
